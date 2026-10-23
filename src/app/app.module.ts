@@ -28,6 +28,7 @@ import { NgclassComponent } from "./directives/ngclass/ngclass.component";
 import { TodoComponent } from "./todo/todo/todo.component";
 
 import { HighlightDirective } from "./directives/highlight.directive";
+import { RainbowDirective } from "./directives/rainbow.directive";
 
 import { Btc2usdPipe } from "./pipes/btc2usd.pipe";
 import { AppRoutingModule } from "./app-routing.module";
