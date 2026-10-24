@@ -22,7 +22,9 @@ export class AuthService {
   /** Inserted by Angular inject() migration for backwards compatibility */
   constructor(...args: unknown[]);
 
-  constructor() {}
+  constructor() {
+    this.user
+  }
 
   login(credentials: CredentialsDto): Observable<LoginResponseDto> {
     return this.http.post<LoginResponseDto>(API.login, credentials).pipe(
@@ -52,6 +54,7 @@ export class AuthService {
       return null;
     }
 
+    // Bash net2akdou ennou l user msavi bess7i7, bach ma yaamlelnech erreuret btaa type
     try {
       const user: unknown = JSON.parse(rawUser);
       if (
@@ -65,7 +68,7 @@ export class AuthService {
         return user as AuthUser;
       }
     } catch {
-      localStorage.removeItem('auth-user');
+      localStorage.removeItem('auth-user'); // itha JSON ghalet w na7na parsineh
     }
 
     return null;
