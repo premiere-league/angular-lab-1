@@ -15,9 +15,9 @@ export interface AuthUser {
 })
 export class AuthService {
   private http = inject(HttpClient);
-  private readonly _user = signal<AuthUser | null>(this.readStoredUser());
-  readonly user = this._user.asReadonly();
-  readonly isAuthenticated = computed(() => this._user() !== null);
+  readonly #user = signal<AuthUser | null>(this.readStoredUser());
+  readonly user = this.#user.asReadonly();
+  readonly isAuthenticated = computed(() => this.#user() !== null);
 
   login(credentials: CredentialsDto): Observable<LoginResponseDto> {
     return this.http.post<LoginResponseDto>(API.login, credentials).pipe(
@@ -28,7 +28,7 @@ export class AuthService {
         };
         localStorage.setItem('token', response.id);
         localStorage.setItem('auth-user', JSON.stringify(user));
-        this._user.set(user);
+        this.#user.set(user);
       })
     );
   }
@@ -36,7 +36,7 @@ export class AuthService {
   logout(): void {
     localStorage.removeItem('token');
     localStorage.removeItem('auth-user');
-    this._user.set(null);
+    this.#user.set(null);
   }
 
   private readStoredUser(): AuthUser | null {

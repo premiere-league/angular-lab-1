@@ -14,8 +14,8 @@ export class CvService {
     new Cv(1, "aymen", "sellaouti", "teacher", "as.jpg", "1234", 40),
     new Cv(2, "skander", "sellaouti", "enfant", "       ", "1234", 4),
   ];
-  private readonly _selectedCv = signal<Cv | null>(null);
-  readonly selectedCv = this._selectedCv.asReadonly();
+  readonly #selectedCv = signal<Cv | null>(null);
+  readonly selectedCv = this.#selectedCv.asReadonly();
 
   /**
    *
@@ -122,6 +122,6 @@ export class CvService {
    * @param cv : Le cv à ajouter dans le flux des cvs sélectionnés
    */
   selectCv(cv: Cv) {
-    this._selectedCv.set(cv);
+    this.#selectedCv.set(cv);
   }
 }
