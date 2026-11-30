@@ -2,10 +2,8 @@
   <h2 class="mb-4">Todo Board</h2>
 
   <form class="todo-form" (ngSubmit)="addTodo()">
-    <!-- Without Signal -->
     <input name="name" placeholder="Task name" required [(ngModel)]="name" />
-    <!-- With Signal -->
-    <input name="content" placeholder="Task description" [ngModel]="content()" (ngModelChange)="content.set($event)">
+    <input name="content" placeholder="Task description" [(ngModel)]="content">
 
     <button type="submit" class="btn btn-secondary">Add Task</button>
   </form>

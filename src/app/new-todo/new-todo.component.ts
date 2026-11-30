@@ -12,9 +12,7 @@ import { FormsModule } from '@angular/forms';
 export class NewTodoComponent {
   private readonly todoService = inject(NewTodoService);
 
-  //  hedhi banana in a box
-  name = '';
-  // w hedhi signal 3adi
+  readonly name = signal('');
   readonly content = signal('');
   readonly todos = this.todoService.todos; // reference
 
@@ -44,12 +42,12 @@ export class NewTodoComponent {
 
   addTodo(): void {
     this.todoService.add(
-      this.name,
+      this.name(),
       this.content(),
       this.defaultStateId
     );
-    
-    this.name = '';
+
+    this.name.set('');
     this.content.set('');
   }
 
