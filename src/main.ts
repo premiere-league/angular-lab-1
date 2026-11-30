@@ -8,7 +8,7 @@ import { ToastrModule } from "ngx-toastr";
 import { ServiceWorkerModule } from "@angular/service-worker";
 import { AppComponent } from "./app/app.component";
 import { provideRouter, withComponentInputBinding } from "@angular/router";
-import { routes } from "./app/app-routing.module";
+import { routes } from "./app/routes";
 import { authInterceptor } from "./app/auth/interceptors/auth.interceptor";
 
 
