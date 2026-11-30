@@ -14,24 +14,8 @@ export class ColorComponent implements OnInit {
 
   @Input() defaultColor = "red";
 
-  /**
-   *
-   * The color representing the Div
-   */
   divColor = "";
 
-  /** Inserted by Angular inject() migration for backwards compatibility */
-  constructor(...args: unknown[]);
-
-  /**
-   * It change the div backgound color
-   *
-   * @param newColor: string
-   */
-
-  constructor() {
-    console.log("In constructor", this.defaultColor);
-  }
 
   ngOnInit(): void {
     console.log("In ngOnInit", this.defaultColor);

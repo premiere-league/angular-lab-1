@@ -10,18 +10,12 @@ import { API } from "../../../config/api.config";
 export class CvService {
   private http = inject(HttpClient);
 
-  private cvs: Cv[] = [];
+  private cvs: Cv[] = [
+    new Cv(1, "aymen", "sellaouti", "teacher", "as.jpg", "1234", 40),
+    new Cv(2, "skander", "sellaouti", "enfant", "       ", "1234", 4),
+  ];
   private readonly _selectedCv = signal<Cv | null>(null);
   readonly selectedCv = this._selectedCv.asReadonly();
-
-  /** Inserted by Angular inject() migration for backwards compatibility */
-  constructor(...args: unknown[]);
-  constructor() {
-    this.cvs = [
-      new Cv(1, "aymen", "sellaouti", "teacher", "as.jpg", "1234", 40),
-      new Cv(2, "skander", "sellaouti", "enfant", "       ", "1234", 4),
-    ];
-  }
 
   /**
    *

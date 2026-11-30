@@ -11,11 +11,7 @@ export class TodoService {
   private loggerService = inject(LoggerService);
 
   private todos: Todo[] = [];
-
-  /** Inserted by Angular inject() migration for backwards compatibility */
-  constructor(...args: unknown[]);
-  constructor() {}
-
+  
   /**
    * elle retourne la liste des todos
    *
