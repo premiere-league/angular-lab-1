@@ -1,9 +1,7 @@
-import { Injectable } from '@angular/core';
+import { Service } from '@angular/core';
 import { Cv } from '../model/cv';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Service()
 export class EmbaucheService {
   private embauchees: Cv[] = [];
 

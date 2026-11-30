@@ -1,12 +1,10 @@
-import { Injectable, inject, signal } from "@angular/core";
-import { Cv } from "../model/cv";
-import { Observable } from "rxjs";
 import { HttpClient, HttpParams } from "@angular/common/http";
+import { Service, inject, signal } from "@angular/core";
+import { Observable } from "rxjs";
 import { API } from "../../../config/api.config";
+import { Cv } from "../model/cv";
 
-@Injectable({
-  providedIn: "root",
-})
+@Service()
 export class CvService {
   private http = inject(HttpClient);
 
