@@ -3,6 +3,7 @@
     <div class="alert alert-warning">
       {{ date | date : "full" | uppercase }}
     </div>
+    <div>Number of CVs : {{(cvs$ | async)?.length}}</div>
     <app-list [cvs]="cvs$ | async"></app-list>
   </div>
   <div class="col">

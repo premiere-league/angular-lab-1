@@ -16,7 +16,8 @@ export class CvComponent {
         Attention!! Les données sont fictives, problème avec le serveur.
         Veuillez contacter l'admin.`);
       return of(this.cvService.getFakeCvs());
-    })
+    }),
+    shareReplay({ bufferSize: 1, refCount: true }) // because the html template calls the observable $cvs twice [line 6 and line 7]
   );
   readonly selectedCv$ = this.cvService.selectCv$.pipe(startWith(null));
   date = new Date();
