@@ -16,8 +16,7 @@ export class CvComponent {
         Attention!! Les données sont fictives, problème avec le serveur.
         Veuillez contacter l'admin.`);
       return of(this.cvService.getFakeCvs());
-    }),
-    shareReplay({ bufferSize: 1, refCount: true })
+    })
   );
   readonly selectedCv$ = this.cvService.selectCv$.pipe(startWith(null));
   date = new Date();
